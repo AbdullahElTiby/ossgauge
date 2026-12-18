@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Claude for Open Source program
+    url: https://claude.com/contact-sales/claude-for-oss
+    about: Questions about eligibility or your application go to Anthropic.
+  - name: Report a security vulnerability
+    url: https://github.com/AbdullahElTiby/ossgauge/security/advisories/new
+    about: Please report security issues privately.

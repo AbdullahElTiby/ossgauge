@@ -1,0 +1,46 @@
+name: Bug report
+description: Something ossgauge reported or did that looks wrong.
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please do not paste tokens or private data.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behaviour and include the full command you ran.
+      placeholder: "npx ossgauge check --repo owner/repo --package npm:my-lib"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or JSON report
+      description: Paste the relevant part of the report. Remove anything private before posting.
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: ossgauge version
+      description: Output of `ossgauge --version`
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and Node.js version
+      placeholder: "Windows 11, Node.js 24"
+    validations:
+      required: true

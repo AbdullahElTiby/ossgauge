@@ -1,0 +1,70 @@
+name: "ossgauge — OSS eligibility check"
+description: "Check a repository and GitHub account against the published Claude for Open Source criteria and add the report to the job summary."
+author: "Abdullah El Tiby"
+branding:
+  icon: "activity"
+  color: "purple"
+
+inputs:
+  repo:
+    description: "Repository to evaluate in owner/name form (defaults to the current repository)."
+    required: false
+    default: ""
+  user:
+    description: "GitHub login to evaluate (defaults to the workflow actor)."
+    required: false
+    default: ""
+  packages:
+    description: "Comma-separated package specs such as npm:my-lib,pypi:my-lib,crates:my-crate,gem:my-gem. Auto-detected from manifests when omitted."
+    required: false
+    default: ""
+  args:
+    description: "Additional arguments passed to `ossgauge check` (for example --all-repos --no-criticality)."
+    required: false
+    default: ""
+  version:
+    description: "ossgauge version to run from npm."
+    required: false
+    default: "latest"
+  token:
+    description: "GitHub token used for API requests."
+    required: false
+    default: "${{ github.token }}"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run ossgauge
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        INPUT_REPO: ${{ inputs.repo }}
+        INPUT_USER: ${{ inputs.user }}
+        INPUT_PACKAGES: ${{ inputs.packages }}
+        INPUT_ARGS: ${{ inputs.args }}
+        INPUT_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        cmd=(npx --yes "ossgauge@${INPUT_VERSION}" check)
+        cmd+=(--repo "${INPUT_REPO:-$GITHUB_REPOSITORY}")
+        cmd+=(--user "${INPUT_USER:-$GITHUB_ACTOR}")
+        if [ -n "${INPUT_PACKAGES}" ]; then
+          IFS=',' read -ra packages <<< "${INPUT_PACKAGES}"
+          for package in "${packages[@]}"; do
+            package="$(echo "$package" | xargs)"
+            [ -n "$package" ] && cmd+=(--package "$package")
+          done
+        fi
+        if [ -n "${INPUT_ARGS}" ]; then
+          # shellcheck disable=SC2206
+          extra=(${INPUT_ARGS})
+          cmd+=("${extra[@]}")
+        fi
+        report_file="${RUNNER_TEMP}/ossgauge-report.txt"
+        "${cmd[@]}" --no-color | tee "$report_file"
+        {
+          echo "## Claude for Open Source eligibility"
+          echo '```text'
+          cat "$report_file"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"

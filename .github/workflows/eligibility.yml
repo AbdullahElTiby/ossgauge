@@ -1,0 +1,57 @@
+name: Eligibility dashboard
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Check Claude for Open Source criteria
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Run ossgauge
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node dist/src/bin.js check \
+            --repo "$GITHUB_REPOSITORY" \
+            --user "$GITHUB_REPOSITORY_OWNER" \
+            --package npm:ossgauge \
+            --all-repos \
+            --no-color > report.txt
+          {
+            echo "# Claude for Open Source — eligibility dashboard"
+            echo
+            echo "Updated automatically by the \`Eligibility dashboard\` workflow. Run \`npx ossgauge\` locally for the interactive report."
+            echo
+            echo '```text'
+            cat report.txt
+            echo '```'
+            echo
+            echo "[Apply for Claude for Open Source](https://claude.com/contact-sales/claude-for-oss)"
+          } > issue-body.md
+          cat issue-body.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Update dashboard issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create eligibility-dashboard --force --color 0E8A16 --description "Automated Claude for Open Source eligibility dashboard" > /dev/null 2>&1 || true
+          number=$(gh issue list --label eligibility-dashboard --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file issue-body.md
+          else
+            gh issue create --title "Eligibility dashboard" --label eligibility-dashboard --body-file issue-body.md
+          fi

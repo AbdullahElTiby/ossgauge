@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872" height="1320" viewBox="0 0 872 1320" font-family="'Cascadia Mono', 'JetBrains Mono', Consolas, 'SF Mono', Menlo, monospace" font-size="13">
+  <rect width="872" height="1320" rx="12" fill="#0d1117"/>
+  <path d="M0 12 A12 12 0 0 1 12 0 H860 A12 12 0 0 1 872 12 V38 H0 Z" fill="#161b22"/>
+  <circle cx="22" cy="19" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="19" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="19" r="6" fill="#27c93f"/>
+  <text x="436" y="23" text-anchor="middle" fill="#8b949e" font-size="12">ossgauge — Claude for Open Source eligibility report</text>
+  <text x="26" y="78" fill="#e6edf3" font-weight="700" xml:space="preserve">ossgauge v1.0.0 · Claude for Open Source eligibility report</text>
+  <text x="26" y="118" fill="#c9d1d9" xml:space="preserve">  Repository   expressjs/express</text>
+  <text x="26" y="138" fill="#c9d1d9" xml:space="preserve">  GitHub user  expressjs</text>
+  <text x="26" y="158" fill="#c9d1d9" xml:space="preserve">  Packages     npm:express</text>
+  <text x="26" y="178" fill="#c9d1d9" xml:space="preserve">  Checked    2026-12-18</text>
+  <text x="26" y="218" fill="#30363d" xml:space="preserve">  ────────────────────────────────────────────────────────────────────────────</text>
+  <text x="26" y="258" xml:space="preserve">  <tspan fill="#3fb950" font-weight="700">✓</tspan><tspan fill="#e6edf3" font-weight="700"> Maintainers and library authors</tspan>                                        <tspan fill="#3fb950" font-weight="700">MET</tspan></text>
+  <text x="26" y="278" fill="#c9d1d9" xml:space="preserve">      938,189,362 monthly downloads (needs 200,000); 22,650 direct</text>
+  <text x="26" y="298" fill="#c9d1d9" xml:space="preserve">      dependent packages (needs 100).</text>
+  <text x="26" y="318" fill="#8b949e" xml:space="preserve">      • npm:express · 938,189,362 downloads/month · 22,650 direct</text>
+  <text x="26" y="338" fill="#8b949e" xml:space="preserve">        dependents</text>
+  <text x="26" y="358" fill="#8b949e" xml:space="preserve">      • Dependent repositories (needs 500): not measured automatically — check</text>
+  <text x="26" y="378" fill="#8b949e" xml:space="preserve">        https://github.com/expressjs/express/network/dependents.</text>
+  <text x="26" y="418" xml:space="preserve">  <tspan fill="#d29922" font-weight="700">?</tspan><tspan fill="#e6edf3" font-weight="700"> Core contributors</tspan>                                      <tspan fill="#d29922" font-weight="700">UNKNOWN (heuristic)</tspan></text>
+  <text x="26" y="438" fill="#c9d1d9" xml:space="preserve">      No public foundation membership or 5+ recent merged PRs in</text>
+  <text x="26" y="458" fill="#c9d1d9" xml:space="preserve">      recognized foundation repos found. If you are a listed maintainer or</text>
+  <text x="26" y="478" fill="#c9d1d9" xml:space="preserve">      committer, you may still qualify.</text>
+  <text x="26" y="498" fill="#c9d1d9" xml:space="preserve">      Checked public membership in: @python, @psf, @pypa, @rust-lang,</text>
+  <text x="26" y="518" fill="#8b949e" xml:space="preserve">            @nodejs, @apache, @cncf, @kubernetes, @torvalds, @django, @rails,</text>
+  <text x="26" y="538" fill="#8b949e" xml:space="preserve">            @ruby, @golang, @php, @openssf, @numfocus, @eclipse, @llvm, @dotnet,</text>
+  <text x="26" y="558" fill="#8b949e" xml:space="preserve">            @mozilla, @w3c, @whatwg.</text>
+  <text x="26" y="578" fill="#c9d1d9" xml:space="preserve">      Checked merged PRs since 2025-12-18 in 12 foundation organizations.</text>
+  <text x="26" y="598" fill="#c9d1d9" xml:space="preserve">      If you are a listed committer or maintainer, this criterion may</text>
+  <text x="26" y="618" fill="#8b949e" xml:space="preserve">            still apply — Anthropic confirms the role manually.</text>
+  <text x="26" y="658" xml:space="preserve">  <tspan fill="#f85149" font-weight="700">✗</tspan><tspan fill="#e6edf3" font-weight="700"> Active contributors</tspan>                                                <tspan fill="#f85149" font-weight="700">NOT MET</tspan></text>
+  <text x="26" y="678" fill="#c9d1d9" xml:space="preserve">      0 merged PRs in repositories you don&#x27;t own since 2025-12-18 (needs</text>
+  <text x="26" y="698" fill="#c9d1d9" xml:space="preserve">      100).</text>
+  <text x="26" y="718" fill="#c9d1d9" xml:space="preserve">      Counts pull requests authored by @expressjs and merged into</text>
+  <text x="26" y="738" fill="#8b949e" xml:space="preserve">            repositories outside @expressjs&#x27;s own account.</text>
+  <text x="26" y="758" fill="#8b949e" xml:space="preserve">      Verify on GitHub:</text>
+  <text x="26" y="778" fill="#8b949e" xml:space="preserve">        https://github.com/pulls?q=is%3Apr%20is%3Amerged%20author%3Aexpressjs%20-user%3Aexpressjs%20merg</text>
+  <text x="26" y="798" fill="#8b949e" xml:space="preserve">        ed%3A%3E%3D2025-12-18</text>
+  <text x="26" y="838" xml:space="preserve">  <tspan fill="#3fb950" font-weight="700">✓</tspan><tspan fill="#e6edf3" font-weight="700"> Community builders</tspan>                                                     <tspan fill="#3fb950" font-weight="700">MET</tspan></text>
+  <text x="26" y="858" fill="#c9d1d9" xml:space="preserve">      45 external contributors with merged PRs in expressjs/express since</text>
+  <text x="26" y="878" fill="#c9d1d9" xml:space="preserve">      2025-12-18 (needs 20).</text>
+  <text x="26" y="898" fill="#8b949e" xml:space="preserve">      • expressjs/express: 45 external contributors</text>
+  <text x="26" y="918" fill="#c9d1d9" xml:space="preserve">      External contributors are distinct merged-PR authors other than the</text>
+  <text x="26" y="938" fill="#8b949e" xml:space="preserve">            repository owner and known bots.</text>
+  <text x="26" y="978" xml:space="preserve">  <tspan fill="#3fb950" font-weight="700">✓</tspan><tspan fill="#e6edf3" font-weight="700"> Critical infrastructure</tspan>                                                <tspan fill="#3fb950" font-weight="700">MET</tspan></text>
+  <text x="26" y="998" fill="#c9d1d9" xml:space="preserve">      OpenSSF criticality score 0.71 (needs 0.40).</text>
+  <text x="26" y="1018" fill="#c9d1d9" xml:space="preserve">      Snapshot date: 2025-07-25.</text>
+  <text x="26" y="1038" fill="#c9d1d9" xml:space="preserve">      Dependent packages recorded in the snapshot: 292,912.</text>
+  <text x="26" y="1058" fill="#c9d1d9" xml:space="preserve">      How the score is computed: https://github.com/ossf/criticality_score</text>
+  <text x="26" y="1098" fill="#30363d" xml:space="preserve">  ────────────────────────────────────────────────────────────────────────────</text>
+  <text x="26" y="1138" fill="#e6edf3" font-weight="700" xml:space="preserve">  Result: you meet at least one published criterion (3 met · 1 not met · 1 unknown · 5 criteria total).</text>
+  <text x="26" y="1158" fill="#c9d1d9" xml:space="preserve">  Apply at https://claude.com/contact-sales/claude-for-oss — Anthropic reviews every application and</text>
+  <text x="26" y="1178" fill="#c9d1d9" xml:space="preserve">    makes the final decision.</text>
+  <text x="26" y="1218" fill="#6e7681" xml:space="preserve">  Notes</text>
+  <text x="26" y="1238" fill="#6e7681" xml:space="preserve">    - Meeting a published criterion gives you a strong basis to apply;</text>
+  <text x="26" y="1258" fill="#6e7681" xml:space="preserve">    - Anthropic reviews every application and makes the final decision.</text>
+  <text x="26" y="1278" fill="#6e7681" xml:space="preserve">    - Heuristic criteria (core contributors) are estimated from public</text>
+  <text x="26" y="1298" fill="#6e7681" xml:space="preserve">    - GitHub data.</text>
+</svg>
